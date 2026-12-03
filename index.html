@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airtel Payments Bank</title>
+  <style>
+    :root {
+      --red: #e40000;
+      --red-dark: #b90000;
+      --red-soft: #fff1f2;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: -0.3px;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-pill:hover {
+      background: #f3f4f6;
+      color: var(--text);
+    }
+
+    .nav-pill.active {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .secure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e40000, #991b1b);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .user-chip-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1040px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Bank Account Hero Card */
+    .hero-card {
+      background: linear-gradient(135deg, #d90429 0%, #9b0000 55%, #1f1215 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(217, 4, 41, 0.22);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      right: -70px;
+      top: -90px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .acct-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(22, 163, 74, 0.25);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      color: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    .bal-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+
+    .bal-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bal-val {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .eye-toggle {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .in-out-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .in-out-pill {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .in-out-pill strong {
+      font-weight: 700;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+    }
+
+    .meta-box {
+      min-width: 0;
+    }
+
+    .meta-box label {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 3px;
+    }
+
+    .meta-box .v {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      word-break: break-word;
+    }
+
+    .mini-copy {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* White Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Quick Actions */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 14px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .action-tile:hover {
+      background: var(--red-soft);
+      border-color: #fecdd3;
+      transform: translateY(-2px);
+    }
+
+    .action-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fee2e2;
+      color: var(--red);
+      display: grid;
+      place-items: center;
+    }
+
+    .action-tile span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Bills & Services Strip */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #f3f4f6;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .service-item:hover {
+      background: #f3f4f6;
+      color: var(--text);
+    }
+
+    /* Virtual Debit Card */
+    .debit-card {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 60%, #3f3f46 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+    }
+
+    .debit-card.frozen {
+      filter: grayscale(0.85);
+      opacity: 0.85;
+    }
+
+    .debit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      width: 36px;
+      height: 26px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #fde68a, #d97706);
+      opacity: 0.9;
+    }
+
+    .card-num {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .debit-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 11px;
+    }
+
+    .debit-bottom small {
+      display: block;
+      color: #a1a1aa;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    .debit-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-outline {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+    }
+
+    /* Transactions */
+    .tx-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-box {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      width: 210px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--red);
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #f1f5f9;
+      background: #fcfcfd;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .tx-row:hover {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tx-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tx-avatar.credit {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .tx-avatar.debit {
+      background: #fee2e2;
+      color: var(--red);
+    }
+
+    .tx-meta {
+      min-width: 0;
+    }
+
+    .tx-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tx-amount.credit {
+      color: var(--green);
+    }
+
+    .tx-amount.debit {
+      color: var(--text);
+    }
+
+    .tx-bal {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Account Details */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kv-k {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .kv-v {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #f3f4f6;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--red);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--red-dark);
+    }
+
+    .success-check {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--green-bg);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px auto;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    /* Mobile Bottom Bar */
+    .bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      justify-content: space-around;
+      z-index: 30;
+    }
+
+    .bottom-btn {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .bottom-btn.active {
+      color: var(--red);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* mPIN Lock Screen */
+    .pin-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .pin-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .pin-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pin-user {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pin-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #d1d5db;
+      background: transparent;
+      transition: all 0.12s;
+    }
+
+    .pin-dot.filled {
+      border-color: var(--red);
+      background: var(--red);
+      transform: scale(1.1);
+    }
+
+    .pin-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      min-height: 18px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 58px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: background 0.1s, transform 0.08s;
+    }
+
+    .key-btn:active {
+      background: #fee2e2;
+      transform: scale(0.96);
+    }
+
+    .key-btn.key-muted {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f3f4f6;
+    }
+
+    @media (max-width: 860px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-meta {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .top-nav, .secure-badge {
+        display: none;
+      }
+      .bottom-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .user-chip-name {
+        max-width: 110px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12px;
+      }
+      .container {
+        margin: 14px auto;
+        padding: 0 12px;
+        gap: 14px;
+      }
+      .hero-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+      .hero-top {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .bal-val {
+        font-size: 28px;
+      }
+      .in-out-row {
+        gap: 8px;
+      }
+      .in-out-pill {
+        flex: 1;
+        min-width: 130px;
+        justify-content: space-between;
+        font-size: 11.5px;
+      }
+      .hero-meta {
+        gap: 10px;
+        font-size: 11.5px;
+      }
+      .card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+      .actions-grid, .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .search-box {
+        width: 100%;
+      }
+      .card-num {
+        font-size: 16px;
+        letter-spacing: 1.5px;
+      }
+      .tx-row {
+        padding: 10px;
+        gap: 10px;
+      }
+      .tx-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+      }
+      .bottom-bar {
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- mPIN Lock Screen -->
+  <div class="pin-screen" id="pinScreen">
+    <div class="pin-card">
+      <div class="pin-logo">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40.5 13.5C31.5 11.2 20.5 16.2 15.2 24.5C10.8 31.4 11.4 40.4 16.8 44.2C21.5 47.5 28.9 45.8 33.6 40.4C37.5 35.9 38.2 29.5 35.2 25.4C32.7 22 27.6 21.8 24.2 24.8C21.4 27.3 20.7 31.5 22.7 34.1C24.4 36.3 27.8 36.4 30.1 34.3C31.6 32.9 32.1 30.7 31.1 29.2" stroke="#e40000" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M41.5 15.2C48.8 19.5 52.1 28.4 48.4 36.8C44.1 46.5 32.2 52.8 19.8 51.8" stroke="#e40000" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <div style="text-align:left;">
+          <div class="brand-title">airtel</div>
+          <div class="brand-sub">Payments Bank</div>
+        </div>
+      </div>
+
+      <div class="pin-user">Kamlesh Chauhan</div>
+      <div class="pin-sub">Enter 4-digit mPIN to unlock</div>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="pin-hint" id="pinHint">Enter any 4 digits</div>
+
+      <div class="keypad">
+        <button class="key-btn" onclick="pressPin('1')">1</button>
+        <button class="key-btn" onclick="pressPin('2')">2</button>
+        <button class="key-btn" onclick="pressPin('3')">3</button>
+        <button class="key-btn" onclick="pressPin('4')">4</button>
+        <button class="key-btn" onclick="pressPin('5')">5</button>
+        <button class="key-btn" onclick="pressPin('6')">6</button>
+        <button class="key-btn" onclick="pressPin('7')">7</button>
+        <button class="key-btn" onclick="pressPin('8')">8</button>
+        <button class="key-btn" onclick="pressPin('9')">9</button>
+        <button class="key-btn key-muted" onclick="clearPin()">Clear</button>
+        <button class="key-btn" onclick="pressPin('0')">0</button>
+        <button class="key-btn key-muted" onclick="backspacePin()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40.5 13.5C31.5 11.2 20.5 16.2 15.2 24.5C10.8 31.4 11.4 40.4 16.8 44.2C21.5 47.5 28.9 45.8 33.6 40.4C37.5 35.9 38.2 29.5 35.2 25.4C32.7 22 27.6 21.8 24.2 24.8C21.4 27.3 20.7 31.5 22.7 34.1C24.4 36.3 27.8 36.4 30.1 34.3C31.6 32.9 32.1 30.7 31.1 29.2" stroke="#e40000" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M41.5 15.2C48.8 19.5 52.1 28.4 48.4 36.8C44.1 46.5 32.2 52.8 19.8 51.8" stroke="#e40000" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">airtel</div>
+          <div class="brand-sub">Payments Bank</div>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <button class="nav-pill active" onclick="scrollToSection('top', this)">Home</button>
+        <button class="nav-pill" onclick="scrollToSection('txSection', this)">Passbook</button>
+        <button class="nav-pill" onclick="scrollToSection('cardSection', this)">Debit Card</button>
+        <button class="nav-pill" onclick="scrollToSection('kycSection', this)">Account Info</button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="secure-badge">● RBI Regulated</span>
+        <div class="user-chip" onclick="scrollToSection('kycSection')">
+          <div class="avatar">KC</div>
+          <span class="user-chip-name">Kamlesh Chauhan</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero Account Card -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="acct-type-pill">CURRENT ACCOUNT • AIRTEL MERCHANT</span>
+        <span class="status-pill"><i></i> ACTIVE • REGULAR</span>
+      </div>
+
+      <div class="bal-label">Available Balance</div>
+      <div class="bal-row">
+        <div class="bal-val" id="balanceDisplay">₹24,723.00</div>
+        <button class="eye-toggle" id="eyeBtn" onclick="toggleBalance()">Hide</button>
+      </div>
+
+      <div class="in-out-row">
+        <div class="in-out-pill">
+          <span style="color:#86efac;">↓ Money In:</span>
+          <strong id="moneyInVal">₹10,400.00</strong>
+        </div>
+        <div class="in-out-pill">
+          <span style="color:#fca5a5;">↑ Money Out:</span>
+          <strong id="moneyOutVal">₹1,230.00</strong>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <div class="meta-box">
+          <label>Account Number</label>
+          <div class="v">8295545870 <button class="mini-copy" onclick="copyText('8295545870', 'Account Number')">Copy</button></div>
+        </div>
+        <div class="meta-box">
+          <label>IFSC Code</label>
+          <div class="v">AIRP0000001 <button class="mini-copy" onclick="copyText('AIRP0000001', 'IFSC Code')">Copy</button></div>
+        </div>
+        <div class="meta-box">
+          <label>UPI ID</label>
+          <div class="v">8295545870@airtel <button class="mini-copy" onclick="copyText('8295545870@airtel', 'UPI ID')">Copy</button></div>
+        </div>
+        <div class="meta-box">
+          <label>Customer ID</label>
+          <div class="v">205289211</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Left Column -->
+      <div class="col-stack">
+        <!-- Quick Actions & Services -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">UPI & Banking Actions</span>
+            <span class="card-sub">Instant 24×7 Transfers</span>
+          </div>
+          <div class="actions-grid">
+            <button class="action-tile" onclick="openModal('sendModal')">
+              <div class="action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+              </div>
+              <span>Send Money</span>
+            </button>
+            <button class="action-tile" onclick="openModal('addModal')">
+              <div class="action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <span>Add Money</span>
+            </button>
+            <button class="action-tile" onclick="openModal('qrModal')">
+              <div class="action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
+              </div>
+              <span>My QR / UPI</span>
+            </button>
+            <button class="action-tile" onclick="scrollToSection('txSection')">
+              <div class="action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+              </div>
+              <span>Passbook</span>
+            </button>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-item" onclick="quickPayPreset('airtel.recharge@apl', 'Mobile Recharge')">📱 Recharge</div>
+            <div class="service-item" onclick="quickPayPreset('uppcl.bill@upi', 'Electricity Bill')">⚡ Electricity</div>
+            <div class="service-item" onclick="quickPayPreset('airteldth@apl', 'DTH Recharge')">📺 DTH</div>
+            <div class="service-item" onclick="quickPayPreset('netc.fastag@airtel', 'FASTag')">🚗 FASTag</div>
+          </div>
+        </section>
+
+        <!-- Transactions Passbook -->
+        <section class="card" id="txSection">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Transaction History</div>
+              <div class="card-sub">Showing latest transactions • Click any item for receipt</div>
+            </div>
+          </div>
+
+          <div class="tx-controls">
+            <div class="tabs">
+              <button class="tab active" onclick="setFilter('all', this)">All</button>
+              <button class="tab" onclick="setFilter('credit', this)">Credits</button>
+              <button class="tab" onclick="setFilter('debit', this)">Debits</button>
+            </div>
+            <input class="search-box" type="text" id="searchInput" placeholder="Search UPI, RRN, amount..." oninput="renderTransactions()" />
+          </div>
+
+          <div class="tx-list" id="txList"></div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-stack">
+        <!-- Virtual Debit Card -->
+        <section class="card" id="cardSection">
+          <div class="card-header">
+            <span class="card-title">Virtual Debit Card</span>
+            <span class="card-sub" id="cardStateLabel">Active</span>
+          </div>
+          <div class="debit-card" id="virtualCard">
+            <div class="debit-top">
+              <div class="chip"></div>
+              <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.5px;">airtel <span style="font-weight:400;opacity:0.8;">RuPay</span></span>
+            </div>
+            <div class="card-num" id="cardNumDisplay">6080 •••• •••• 5870</div>
+            <div class="debit-bottom">
+              <div>
+                <small>CARD HOLDER</small>
+                <strong>KAMLESH CHAUHAN</strong>
+              </div>
+              <div>
+                <small>VALID THRU</small>
+                <strong>09/31</strong>
+              </div>
+              <div>
+                <small>CVV</small>
+                <strong id="cvvDisplay">•••</strong>
+              </div>
+            </div>
+          </div>
+          <div class="debit-controls">
+            <button class="btn-outline" id="revealCardBtn" onclick="toggleCardDetails()">Show Number & CVV</button>
+            <button class="btn-outline" id="freezeCardBtn" onclick="toggleFreezeCard()">Freeze Card</button>
+          </div>
+        </section>
+
+        <!-- Account & KYC Details -->
+        <section class="card" id="kycSection">
+          <div class="card-header">
+            <span class="card-title">Account & KYC Details</span>
+            <span class="card-sub" style="color:var(--green);font-weight:600;">KYC Verified</span>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-k">Account Holder</span><span class="kv-v">Kamlesh Chauhan</span></div>
+            <div class="kv-row"><span class="kv-k">Account Number</span><span class="kv-v">8295545870</span></div>
+            <div class="kv-row"><span class="kv-k">Customer ID</span><span class="kv-v">205289211</span></div>
+            <div class="kv-row"><span class="kv-k">IFSC Code</span><span class="kv-v">AIRP0000001</span></div>
+            <div class="kv-row"><span class="kv-k">MICR Number</span><span class="kv-v">110753002</span></div>
+            <div class="kv-row"><span class="kv-k">Account Type</span><span class="kv-v">Current Account</span></div>
+            <div class="kv-row"><span class="kv-k">Account Status</span><span class="kv-v" style="color:var(--green);">REGULAR</span></div>
+            <div class="kv-row"><span class="kv-k">Opening Date</span><span class="kv-v">01-09-2026</span></div>
+            <div class="kv-row"><span class="kv-k">Mobile Number</span><span class="kv-v">8295545870</span></div>
+            <div class="kv-row"><span class="kv-k">Nominee</span><span class="kv-v">Not Registered</span></div>
+            <div class="kv-row"><span class="kv-k">CKYC ID</span><span class="kv-v">-</span></div>
+            <div class="kv-row"><span class="kv-k">Address</span><span class="kv-v">S/O Prakash Chauhan, Premkapura, Jaunpur, Uttar Pradesh</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-bar">
+    <button class="bottom-btn active" onclick="scrollToSection('top')">🏠<span>Home</span></button>
+    <button class="bottom-btn" onclick="openModal('sendModal')">↗<span>Pay</span></button>
+    <button class="bottom-btn" onclick="scrollToSection('txSection')">📄<span>Passbook</span></button>
+    <button class="bottom-btn" onclick="scrollToSection('cardSection')">💳<span>Card</span></button>
+    <button class="bottom-btn" onclick="scrollToSection('kycSection')">👤<span>Profile</span></button>
+  </nav>
+
+  <!-- Send Money Modal -->
+  <div class="modal-backdrop" id="sendModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="sendModalTitle">Send Money via UPI</div>
+        <button class="close-btn" onclick="closeModal('sendModal')">×</button>
+      </div>
+      <div id="sendStep1">
+        <div class="field">
+          <label>Pay to UPI ID / Mobile Number</label>
+          <input type="text" id="sendTo" placeholder="e.g. merchant@upi or 9876543210" />
+        </div>
+        <div class="field">
+          <label>Amount (₹)</label>
+          <input type="number" id="sendAmt" placeholder="e.g. 500" min="1" />
+        </div>
+        <div class="field">
+          <label>4-Digit mPIN (Any 4 digits)</label>
+          <input type="password" id="sendPin" maxlength="4" placeholder="••••" value="1234" />
+        </div>
+        <button class="primary-btn" onclick="handleSendMoney()">Pay Securely</button>
+      </div>
+      <div id="sendSuccess" style="display:none;text-align:center;">
+        <div class="success-check">✓</div>
+        <div style="font-size:17px;font-weight:800;margin-bottom:4px;" id="successAmtText">₹500.00 Paid</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:16px;" id="successToText">Sent to merchant@upi</div>
+        <button class="primary-btn" onclick="resetAndCloseSend()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Money Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Add Money to Account</div>
+        <button class="close-btn" onclick="closeModal('addModal')">×</button>
+      </div>
+      <div class="field">
+        <label>Amount (₹)</label>
+        <input type="number" id="addAmt" placeholder="e.g. 2000" min="1" />
+      </div>
+      <div class="field">
+        <label>Source / Remark</label>
+        <input type="text" id="addRemark" value="SETTLEMENT FOR THE AIRTEL PAYMENTS BANK MERCHANT ACCOUNT." />
+      </div>
+      <button class="primary-btn" onclick="handleAddMoney()">Add Funds</button>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-head">
+        <div class="modal-title">Airtel Merchant QR</div>
+        <button class="close-btn" onclick="closeModal('qrModal')">×</button>
+      </div>
+      <div style="padding:18px;border:1px solid var(--border);border-radius:14px;margin-bottom:14px;background:#fafafa;">
+        <svg width="150" height="150" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:10px;background:#fff;padding:6px;border-radius:10px;">
+          <rect x="6" y="6" width="26" height="26" stroke="#111" stroke-width="5"/>
+          <rect x="14" y="14" width="10" height="10" fill="#111"/>
+          <rect x="68" y="6" width="26" height="26" stroke="#111" stroke-width="5"/>
+          <rect x="76" y="14" width="10" height="10" fill="#111"/>
+          <rect x="6" y="68" width="26" height="26" stroke="#111" stroke-width="5"/>
+          <rect x="14" y="76" width="10" height="10" fill="#111"/>
+          <rect x="42" y="10" width="8" height="8" fill="#111"/>
+          <rect x="42" y="24" width="14" height="8" fill="#111"/>
+          <rect x="42" y="42" width="16" height="16" fill="#e40000"/>
+          <rect x="66" y="42" width="10" height="10" fill="#111"/>
+          <rect x="82" y="54" width="10" height="10" fill="#111"/>
+          <rect x="42" y="68" width="12" height="10" fill="#111"/>
+          <rect x="64" y="72" width="26" height="16" fill="#111"/>
+        </svg>
+        <div style="font-weight:800;font-size:15px;">Kamlesh Chauhan</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">8295545870@airtel</div>
+      </div>
+      <button class="primary-btn" onclick="copyText('8295545870@airtel', 'UPI ID')">Copy UPI ID</button>
+    </div>
+  </div>
+
+  <!-- Transaction Receipt Modal -->
+  <div class="modal-backdrop" id="txModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Transaction Receipt</div>
+        <button class="close-btn" onclick="closeModal('txModal')">×</button>
+      </div>
+      <div id="txModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    let balance = 24723.00;
+    let moneyIn = 10400.00;
+    let moneyOut = 1230.00;
+    let hideBalance = false;
+    let cardRevealed = false;
+    let cardFrozen = false;
+    let currentFilter = "all";
+
+    const transactions = [
+      {
+        date: "01 Dec 2026",
+        id: "PH612010670734779",
+        rrn: "612010670734",
+        initials: "AP",
+        title: "Airtel Merchant Settlement",
+        subtitle: "Merchant Account Credit",
+        particulars: "SETTLEMENT FOR THE AIRTEL PAYMENTS BANK MERCHANT ACCOUNT.",
+        type: "credit",
+        amount: 6300.00,
+        balance: 24723.00
+      },
+      {
+        date: "01 Dec 2026",
+        id: "PH612010469303846",
+        rrn: "612010469303",
+        initials: "AP",
+        title: "Airtel Merchant Settlement",
+        subtitle: "Merchant Account Credit",
+        particulars: "SETTLEMENT FOR THE AIRTEL PAYMENTS BANK MERCHANT ACCOUNT.",
+        type: "credit",
+        amount: 4100.00,
+        balance: 18423.00
+      },
+      {
+        date: "30 Nov 2026",
+        id: "PH611301957550463",
+        rrn: "619230666755",
+        initials: "SB",
+        title: "8840703439@PTSBI",
+        subtitle: "UPI Payment • RRN 619230666755",
+        particulars: "PAYMENT MADE VIA UPI TO VPA 8840703439@PTSBI AGAINST RRN 619230666755",
+        type: "debit",
+        amount: 800.00,
+        balance: 14323.00
+      },
+      {
+        date: "30 Nov 2026",
+        id: "PH611301543419039",
+        rrn: "320333501270",
+        initials: "BP",
+        title: "BHARATPE.9Q0A0T1M8O982950@UNITYPE",
+        subtitle: "UPI Payment • RRN 320333501270",
+        particulars: "PAYMENT MADE VIA UPI TO VPA BHARATPE.9Q0A0T1M8O982950@UNITYPE AGAINST RRN 320333501270",
+        type: "debit",
+        amount: 60.00,
+        balance: 15123.00
+      },
+      {
+        date: "30 Nov 2026",
+        id: "PH611301542436551",
+        rrn: "320332143320",
+        initials: "AZ",
+        title: "AMZN0014791435@APL",
+        subtitle: "Amazon Pay UPI • RRN 320332143320",
+        particulars: "PAYMENT MADE VIA UPI TO VPA AMZN0014791435@APL AGAINST RRN 320332143320",
+        type: "debit",
+        amount: 350.00,
+        balance: 15183.00
+      },
+      {
+        date: "30 Nov 2026",
+        id: "PH611301441010654",
+        rrn: "619207391305",
+        initials: "BP",
+        title: "BHARATPE.9H0W0P0Y3T320135@UNITYPE",
+        subtitle: "UPI Payment • RRN 619207391305",
+        particulars: "PAYMENT MADE VIA UPI TO VPA BHARATPE.9H0W0P0Y3T320135@UNITYPE AGAINST RRN 619207391305",
+        type: "debit",
+        amount: 20.00,
+        balance: 15533.00
+      }
+    ];
+
+    function formatINR(num) {
+      return "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateSummaryUI() {
+      document.getElementById("balanceDisplay").textContent = hideBalance ? "₹ ••••••" : formatINR(balance);
+      document.getElementById("moneyInVal").textContent = formatINR(moneyIn);
+      document.getElementById("moneyOutVal").textContent = formatINR(moneyOut);
+    }
+
+    function toggleBalance() {
+      hideBalance = !hideBalance;
+      document.getElementById("eyeBtn").textContent = hideBalance ? "Show" : "Hide";
+      updateSummaryUI();
+    }
+
+    function toggleCardDetails() {
+      cardRevealed = !cardRevealed;
+      document.getElementById("cardNumDisplay").textContent = cardRevealed ? "6080 9104 2219 5870" : "6080 •••• •••• 5870";
+      document.getElementById("cvvDisplay").textContent = cardRevealed ? "482" : "•••";
+      document.getElementById("revealCardBtn").textContent = cardRevealed ? "Hide Details" : "Show Number & CVV";
+    }
+
+    function toggleFreezeCard() {
+      cardFrozen = !cardFrozen;
+      document.getElementById("virtualCard").classList.toggle("frozen", cardFrozen);
+      document.getElementById("cardStateLabel").textContent = cardFrozen ? "Frozen" : "Active";
+      document.getElementById("freezeCardBtn").textContent = cardFrozen ? "Unfreeze Card" : "Freeze Card";
+      showToast(cardFrozen ? "Virtual card frozen" : "Virtual card unfrozen");
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const list = document.getElementById("txList");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = transactions.filter(tx => {
+        if (currentFilter !== "all" && tx.type !== currentFilter) return false;
+        if (!q) return true;
+        return (
+          tx.title.toLowerCase().includes(q) ||
+          tx.particulars.toLowerCase().includes(q) ||
+          tx.id.toLowerCase().includes(q) ||
+          tx.rrn.toLowerCase().includes(q) ||
+          tx.amount.toString().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px;">No matching transactions found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(tx => `
+        <div class="tx-row" onclick="showTxDetail('${tx.id}')">
+          <div class="tx-left">
+            <div class="tx-avatar ${tx.type}">${tx.initials}</div>
+            <div class="tx-meta">
+              <div class="tx-name">${tx.title}</div>
+              <div class="tx-sub">${tx.date} • ${tx.subtitle}</div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount ${tx.type}">${tx.type === "credit" ? "+" : "-"}${formatINR(tx.amount)}</div>
+            <div class="tx-bal">Bal: ${formatINR(tx.balance)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showTxDetail(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById("txModalBody").innerHTML = `
+        <div style="text-align:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--border);">
+          <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">● TRANSACTION SUCCESSFUL</div>
+          <div style="font-size:26px;font-weight:800;">${tx.type === "credit" ? "+" : "-"}${formatINR(tx.amount)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${tx.date}</div>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">Counterparty</span><span class="kv-v">${tx.title}</span></div>
+          <div class="kv-row"><span class="kv-k">Transaction ID</span><span class="kv-v">${tx.id}</span></div>
+          <div class="kv-row"><span class="kv-k">RRN / UTR</span><span class="kv-v">${tx.rrn}</span></div>
+          <div class="kv-row"><span class="kv-k">Account</span><span class="kv-v">8295545870</span></div>
+          <div class="kv-row"><span class="kv-k">Closing Balance</span><span class="kv-v">${formatINR(tx.balance)}</span></div>
+          <div class="kv-row"><span class="kv-k">Particulars</span><span class="kv-v">${tx.particulars}</span></div>
+        </div>
+      `;
+      openModal("txModal");
+    }
+
+    function quickPayPreset(upi, label) {
+      document.getElementById("sendModalTitle").textContent = label;
+      document.getElementById("sendTo").value = upi;
+      openModal("sendModal");
+    }
+
+    function handleSendMoney() {
+      const to = document.getElementById("sendTo").value.trim();
+      const amt = parseFloat(document.getElementById("sendAmt").value);
+      const pin = document.getElementById("sendPin").value.trim();
+      if (!to || isNaN(amt) || amt <= 0) {
+        showToast("Enter valid UPI ID and amount");
+        return;
+      }
+      if (pin.length !== 4) {
+        showToast("Enter 4-digit mPIN");
+        return;
+      }
+      if (amt > balance) {
+        showToast("Insufficient balance");
+        return;
+      }
+
+      balance -= amt;
+      moneyOut += amt;
+      const rrn = Math.floor(100000000000 + Math.random() * 900000000000).toString();
+      const newId = "PH" + Date.now().toString().slice(-15);
+      transactions.unshift({
+        date: "03 Dec 2026",
+        id: newId,
+        rrn,
+        initials: to.slice(0, 2).toUpperCase(),
+        title: to.toUpperCase(),
+        subtitle: `UPI Payment • RRN ${rrn}`,
+        particulars: `PAYMENT MADE VIA UPI TO VPA ${to.toUpperCase()} AGAINST RRN ${rrn}`,
+        type: "debit",
+        amount: amt,
+        balance: balance
+      });
+
+      updateSummaryUI();
+      renderTransactions();
+      document.getElementById("sendStep1").style.display = "none";
+      document.getElementById("sendSuccess").style.display = "block";
+      document.getElementById("successAmtText").textContent = formatINR(amt) + " Paid";
+      document.getElementById("successToText").textContent = "Sent to " + to;
+    }
+
+    function resetAndCloseSend() {
+      closeModal("sendModal");
+      document.getElementById("sendModalTitle").textContent = "Send Money via UPI";
+      document.getElementById("sendStep1").style.display = "block";
+      document.getElementById("sendSuccess").style.display = "none";
+      document.getElementById("sendTo").value = "";
+      document.getElementById("sendAmt").value = "";
+    }
+
+    function handleAddMoney() {
+      const amt = parseFloat(document.getElementById("addAmt").value);
+      const remark = document.getElementById("addRemark").value.trim() || "ACCOUNT CREDIT";
+      if (isNaN(amt) || amt <= 0) {
+        showToast("Enter a valid amount");
+        return;
+      }
+      balance += amt;
+      moneyIn += amt;
+      const rrn = Math.floor(100000000000 + Math.random() * 900000000000).toString();
+      const newId = "PH" + Date.now().toString().slice(-15);
+      transactions.unshift({
+        date: "03 Dec 2026",
+        id: newId,
+        rrn,
+        initials: "AP",
+        title: "Airtel Merchant Settlement",
+        subtitle: "Account Credit",
+        particulars: remark,
+        type: "credit",
+        amount: amt,
+        balance: balance
+      });
+      updateSummaryUI();
+      renderTransactions();
+      closeModal("addModal");
+      document.getElementById("addAmt").value = "";
+      showToast(formatINR(amt) + " credited to account");
+    }
+
+    function scrollToSection(id, btn) {
+      if (btn) {
+        document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard?.writeText(text);
+      showToast(label + " copied!");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    renderTransactions();
+
+    // mPIN Lock Screen Logic
+    let enteredPin = "";
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll("#pinDots .pin-dot");
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("filled", i < enteredPin.length);
+      });
+    }
+
+    function pressPin(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      updatePinDots();
+      if (enteredPin.length === 4) {
+        document.getElementById("pinHint").textContent = "Verified ✓ Unlocking...";
+        document.getElementById("pinHint").style.color = "var(--green)";
+        setTimeout(() => {
+          document.getElementById("pinScreen").classList.add("unlocked");
+        }, 220);
+      }
+    }
+
+    function backspacePin() {
+      if (enteredPin.length === 0) return;
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function clearPin() {
+      enteredPin = "";
+      updatePinDots();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const pinScreen = document.getElementById("pinScreen");
+      if (pinScreen.classList.contains("unlocked")) return;
+      if (/^[0-9]$/.test(e.key)) {
+        pressPin(e.key);
+      } else if (e.key === "Backspace") {
+        backspacePin();
+      }
+    });
+  </script>
+</body>
+</html>
