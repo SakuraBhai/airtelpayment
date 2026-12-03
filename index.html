@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e40000" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>Airtel Payments Bank</title>
   <style>
     :root {
@@ -785,6 +790,110 @@
       font-weight: 800;
     }
 
+    /* Page footer */
+    .site-footer {
+      max-width: 1040px;
+      margin: 4px auto 0;
+      padding: 0 16px 8px;
+    }
+
+    .site-footer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+    }
+
+    .footer-help {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-help-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-help-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .footer-help-sub strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .footer-call {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-soft);
+      color: var(--red);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .footer-call:hover {
+      background: #ffe4e6;
+    }
+
+    .footer-brand {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .footer-legal {
+      margin-top: 6px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 12px;
+    }
+
+    .footer-links button {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .footer-links button:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      line-height: 1.5;
+      color: #9ca3af;
+    }
+
     /* Mobile Bottom Bar */
     .bottom-bar {
       display: none;
@@ -794,26 +903,69 @@
       right: 0;
       background: #ffffff;
       border-top: 1px solid var(--border);
-      padding: 8px 12px;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.06);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
       justify-content: space-around;
+      align-items: flex-end;
       z-index: 30;
     }
 
     .bottom-btn {
+      flex: 1;
       border: none;
       background: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
+      padding: 6px 2px 4px;
+      font-size: 10.5px;
+      font-weight: 650;
+      color: #6b7280;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bottom-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .bottom-btn.active {
       color: var(--red);
+    }
+
+    .bottom-btn.pay {
+      flex: 0 0 68px;
+      margin-top: -18px;
+      color: #ffffff;
+    }
+
+    .bottom-btn.pay .pay-fab {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 16px rgba(228, 0, 0, 0.28);
+    }
+
+    .bottom-btn.pay svg {
+      width: 22px;
+      height: 22px;
+      stroke: #ffffff;
+    }
+
+    .bottom-btn.pay span {
+      margin-top: 4px;
+      color: var(--red);
+      font-weight: 800;
     }
 
     .toast {
@@ -1025,7 +1177,14 @@
         font-size: 12px;
       }
       .bottom-bar {
-        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .site-footer {
+        padding: 0 12px 4px;
+      }
+      .footer-help {
+        align-items: flex-start;
+        flex-direction: column;
       }
     }
   </style>
@@ -1275,13 +1434,60 @@
     </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="site-footer-card">
+      <div class="footer-help">
+        <div>
+          <div class="footer-help-title">Need help with this account?</div>
+          <div class="footer-help-sub">Customer care <strong>1800-23400</strong> · <strong>wecare@airtelbank.com</strong><br>Available 24×7 in Hindi, English and regional languages</div>
+        </div>
+        <button class="footer-call" type="button" onclick="showToast('Calling 1800-23400')">Call 1800-23400</button>
+      </div>
+
+      <div class="footer-brand">Airtel Payments Bank Limited</div>
+      <div class="footer-legal">
+        CIN: U65100DL2010PLC201058<br>
+        Registered office: Bharti Crescent, 1, Nelson Mandela Road, Vasant Kunj, Phase II, New Delhi – 110070<br>
+        Corporate office: Plot No. 16, Udyog Vihar, Phase IV, Gurugram – 122015
+      </div>
+
+      <div class="footer-links">
+        <button type="button" onclick="showToast('Grievance: grievance.officer@airtelbank.com')">Grievance</button>
+        <button type="button" onclick="showToast('Principal Nodal Officer: pno@airtelbank.com')">Nodal officer</button>
+        <button type="button" onclick="showToast('RBI CMS: cms.rbi.org.in')">RBI Ombudsman</button>
+        <button type="button" onclick="showToast('Report fraud via the bank helpdesk')">Report fraud</button>
+      </div>
+
+      <div class="footer-note">
+        A payments bank licensed by the Reserve Bank of India. Deposits up to ₹5,00,000 per depositor are insured by DICGC. IFSC AIRP0000001 · UPI handle @airtel
+      </div>
+    </div>
+  </footer>
+
   <!-- Mobile Bottom Navigation -->
-  <nav class="bottom-bar">
-    <button class="bottom-btn active" onclick="scrollToSection('top')">🏠<span>Home</span></button>
-    <button class="bottom-btn" onclick="openModal('sendModal')">↗<span>Pay</span></button>
-    <button class="bottom-btn" onclick="scrollToSection('txSection')">📄<span>Passbook</span></button>
-    <button class="bottom-btn" onclick="scrollToSection('cardSection')">💳<span>Card</span></button>
-    <button class="bottom-btn" onclick="scrollToSection('kycSection')">👤<span>Profile</span></button>
+  <nav class="bottom-bar" aria-label="Main">
+    <button class="bottom-btn active" type="button" onclick="scrollToSection('top', null, this)">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bottom-btn" type="button" onclick="scrollToSection('txSection', null, this)">
+      <svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>
+      <span>Passbook</span>
+    </button>
+    <button class="bottom-btn pay" type="button" onclick="openModal('sendModal')" aria-label="Pay">
+      <span class="pay-fab">
+        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M17 7H9M17 7v8"/></svg>
+      </span>
+      <span>Pay</span>
+    </button>
+    <button class="bottom-btn" type="button" onclick="scrollToSection('cardSection', null, this)">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/></svg>
+      <span>Card</span>
+    </button>
+    <button class="bottom-btn" type="button" onclick="scrollToSection('kycSection', null, this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.5c1.4-3 3.8-4.5 7-4.5s5.6 1.5 7 4.5"/></svg>
+      <span>Profile</span>
+    </button>
   </nav>
 
   <!-- Send Money Modal -->
@@ -1645,10 +1851,14 @@
       showToast(formatINR(amt) + " credited to account");
     }
 
-    function scrollToSection(id, btn) {
+    function scrollToSection(id, btn, tab) {
       if (btn) {
         document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
+      }
+      if (tab) {
+        document.querySelectorAll(".bottom-btn").forEach(b => b.classList.remove("active"));
+        tab.classList.add("active");
       }
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1719,6 +1929,12 @@
         backspacePin();
       }
     });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
